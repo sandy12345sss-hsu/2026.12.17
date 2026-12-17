@@ -1,2 +1,446 @@
-hello I'm Sandy
-test
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas</title>
+  <style>
+    :root {
+      --cream: #f8f1df;
+      --red: #a91d32;
+      --green: #173d32;
+      --gold: #d8ad62;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow: hidden;
+      font-family: "Segoe UI", "Microsoft JhengHei", sans-serif;
+      color: var(--cream);
+      background:
+        radial-gradient(circle at 74% 12%, rgba(255,255,255,.12), transparent 14rem),
+        linear-gradient(145deg, #102e27 0%, #1b483a 58%, #0d2a23 100%);
+    }
+
+    .snowfield,
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .stars {
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,.9) 1px, transparent 1.5px),
+        radial-gradient(circle, rgba(255,255,255,.5) 1px, transparent 1.5px);
+      background-size: 137px 137px, 211px 211px;
+      background-position: 12px 23px, 80px 90px;
+      opacity: .35;
+    }
+
+    .flake {
+      position: absolute;
+      top: -20px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: white;
+      box-shadow: 0 0 8px rgba(255,255,255,.8);
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to { transform: translate3d(var(--drift), 105vh, 0) rotate(180deg); }
+    }
+
+    .page {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr minmax(320px, 580px) 1fr;
+      align-items: center;
+      padding: 4vh 6vw;
+    }
+
+    .copy {
+      grid-column: 1;
+      max-width: 300px;
+      z-index: 3;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      color: #e7cb91;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 38px;
+      height: 1px;
+      background: #e7cb91;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(52px, 6vw, 86px);
+      line-height: .88;
+      letter-spacing: -.055em;
+      text-shadow: 0 10px 30px rgba(0,0,0,.18);
+    }
+
+    h1 span {
+      display: block;
+      margin-left: 42px;
+      color: #e8d1a1;
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .copy p {
+      width: 250px;
+      margin: 26px 0 0;
+      color: rgba(248,241,223,.72);
+      font-size: 13px;
+      line-height: 1.9;
+      letter-spacing: .08em;
+    }
+
+    .card-wrap {
+      grid-column: 2;
+      perspective: 1400px;
+      display: flex;
+      justify-content: center;
+      transform-style: preserve-3d;
+    }
+
+    .card {
+      position: relative;
+      width: min(54vh, 440px);
+      aspect-ratio: 4 / 5.35;
+      border-radius: 7px;
+      transform-style: preserve-3d;
+      transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform .12s ease-out;
+      cursor: pointer;
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 7px;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.08), transparent 32%),
+        linear-gradient(155deg, #b92b3d 0%, #8d1729 75%);
+      box-shadow:
+        0 35px 70px rgba(0,0,0,.38),
+        inset 0 0 50px rgba(74,0,12,.18);
+      transform: translateZ(18px);
+    }
+
+    .card-face::after {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(238,207,154,.48);
+      border-radius: 3px;
+      pointer-events: none;
+    }
+
+    .ribbon {
+      position: absolute;
+      z-index: 5;
+      top: 0;
+      left: 50%;
+      width: 86px;
+      height: 42%;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #b88e43, #edcd8a 45%, #b88e43);
+      clip-path: polygon(0 0, 100% 0, 74% 100%, 50% 86%, 26% 100%);
+      filter: drop-shadow(0 6px 10px rgba(70,23,15,.25));
+      opacity: .95;
+    }
+
+    .ribbon::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 5px;
+      width: 22px;
+      height: 22px;
+      border: 2px solid #f1dba9;
+      transform: translateX(-50%) rotate(45deg);
+      border-radius: 4px;
+    }
+
+    .tree {
+      position: absolute;
+      z-index: 3;
+      left: 50%;
+      bottom: 13%;
+      width: 58%;
+      height: 66%;
+      transform: translateX(-50%) translateZ(42px);
+      filter: drop-shadow(0 18px 14px rgba(39,6,12,.25));
+    }
+
+    .tree-triangle {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: var(--w);
+      height: var(--h);
+      background: linear-gradient(135deg, #28634a 0%, #174936 58%, #103426 100%);
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+      bottom: var(--b);
+      border-radius: 5px;
+    }
+
+    .tree-triangle:nth-child(1) { --w: 56%; --h: 34%; --b: 37%; }
+    .tree-triangle:nth-child(2) { --w: 72%; --h: 38%; --b: 17%; }
+    .tree-triangle:nth-child(3) { --w: 88%; --h: 42%; --b: 0; }
+
+    .trunk {
+      position: absolute;
+      z-index: -1;
+      left: 50%;
+      bottom: -6%;
+      width: 17%;
+      height: 15%;
+      transform: translateX(-50%);
+      background: #573526;
+      clip-path: polygon(15% 0, 85% 0, 100% 100%, 0 100%);
+    }
+
+    .star {
+      position: absolute;
+      z-index: 6;
+      left: 50%;
+      top: 1%;
+      width: 45px;
+      height: 45px;
+      transform: translateX(-50%) translateZ(70px);
+      background: linear-gradient(135deg, #fff2a6, #c89945);
+      clip-path: polygon(50% 0,61% 35%,98% 35%,68% 56%,79% 91%,50% 69%,21% 91%,32% 56%,2% 35%,39% 35%);
+      filter: drop-shadow(0 4px 8px rgba(100,60,10,.35));
+    }
+
+    .ornament {
+      position: absolute;
+      z-index: 8;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 28%, #fff1a8 0 12%, #dfbc69 38%, #9d7029 100%);
+      box-shadow: 0 3px 5px rgba(45,12,8,.3);
+      transform: translateZ(55px);
+    }
+
+    .o1 { left: 46%; top: 30%; }
+    .o2 { left: 55%; top: 38%; width: 13px; height: 13px; background: radial-gradient(circle at 35% 28%, #ffc5c5, #c73a4d 55%, #741527); }
+    .o3 { left: 38%; top: 48%; background: radial-gradient(circle at 35% 28%, #ffc5c5, #c73a4d 55%, #741527); }
+    .o4 { left: 60%; top: 54%; }
+    .o5 { left: 31%; top: 62%; width: 12px; height: 12px; background: radial-gradient(circle at 35% 28%, #ffc5c5, #c73a4d 55%, #741527); }
+    .o6 { left: 48%; top: 68%; }
+    .o7 { left: 67%; top: 68%; width: 12px; height: 12px; background: radial-gradient(circle at 35% 28%, #ffc5c5, #c73a4d 55%, #741527); }
+
+    .gift {
+      position: absolute;
+      z-index: 9;
+      bottom: 6%;
+      width: 50px;
+      height: 42px;
+      border: 1px solid rgba(255,255,255,.18);
+      background: #e3c587;
+      box-shadow: 0 12px 15px rgba(56,14,15,.25);
+      transform: translateZ(68px);
+    }
+
+    .gift::before {
+      content: "";
+      position: absolute;
+      width: 9px;
+      height: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #a81930;
+    }
+
+    .gift.left { left: 22%; transform: translateZ(68px) rotate(-3deg); }
+    .gift.right { right: 19%; width: 58px; height: 36px; background: #8ea98e; transform: translateZ(68px) rotate(4deg); }
+    .gift.right::before { background: #f2dfb2; }
+
+    .card-message {
+      position: absolute;
+      z-index: 12;
+      left: 0;
+      right: 0;
+      bottom: 4.5%;
+      text-align: center;
+      color: #f1dea9;
+      font-family: Georgia, serif;
+      font-size: 12px;
+      letter-spacing: .34em;
+      text-indent: .34em;
+      text-transform: uppercase;
+      transform: translateZ(80px);
+    }
+
+    .seal {
+      position: absolute;
+      z-index: 20;
+      right: 8%;
+      bottom: 7%;
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #d9bd7c;
+      color: #7e1830;
+      font-family: Georgia, serif;
+      font-size: 22px;
+      box-shadow: 0 8px 18px rgba(55,12,18,.32), inset 0 0 0 4px #c39b57, inset 0 0 0 5px #ead79e;
+      transform: translateZ(90px);
+    }
+
+    .hint {
+      position: absolute;
+      right: 5vw;
+      bottom: 4vh;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(248,241,223,.5);
+      font-size: 10px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .hint::before {
+      content: "↗";
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(248,241,223,.25);
+      border-radius: 50%;
+    }
+
+    @media (max-width: 900px) {
+      .page {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+        padding: 4vh 6vw 2vh;
+      }
+
+      .copy {
+        grid-column: 1;
+        grid-row: 1;
+        max-width: none;
+      }
+
+      .copy p { display: none; }
+
+      h1 { font-size: clamp(42px, 13vw, 64px); }
+      h1 span { margin-left: 28px; }
+
+      .card-wrap {
+        grid-column: 1;
+        grid-row: 2;
+        align-items: end;
+        padding-bottom: 1vh;
+      }
+
+      .card { width: min(48vh, 78vw); }
+      .hint { display: none; }
+    }
+
+    @media (max-height: 700px) and (min-width: 901px) {
+      .card { width: min(70vh, 390px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="snowfield" id="snow"></div>
+
+  <main class="page">
+    <section class="copy">
+      <div class="eyebrow">Season's Greeting</div>
+      <h1>聖誕<span>快樂</span></h1>
+      <p>願這個冬日裡，溫暖的光與祝福，陪伴你度過美好的時刻。</p>
+    </section>
+
+    <div class="card-wrap">
+      <article class="card" id="card" aria-label="聖誕節立體賀卡">
+        <div class="card-face"></div>
+        <div class="ribbon"></div>
+        <div class="tree">
+          <div class="tree-triangle"></div>
+          <div class="tree-triangle"></div>
+          <div class="tree-triangle"></div>
+          <div class="trunk"></div>
+        </div>
+        <div class="star"></div>
+        <span class="ornament o1"></span>
+        <span class="ornament o2"></span>
+        <span class="ornament o3"></span>
+        <span class="ornament o4"></span>
+        <span class="ornament o5"></span>
+        <span class="ornament o6"></span>
+        <span class="ornament o7"></span>
+        <div class="gift left"></div>
+        <div class="gift right"></div>
+        <div class="card-message">Merry Christmas</div>
+        <div class="seal">M</div>
+      </article>
+    </div>
+
+    <div class="hint">Move to explore</div>
+  </main>
+
+  <script>
+    const card = document.getElementById("card");
+
+    document.addEventListener("pointermove", (event) => {
+      const x = event.clientX / window.innerWidth - 0.5;
+      const y = event.clientY / window.innerHeight - 0.5;
+      card.style.setProperty("--ry", `${x * 12}deg`);
+      card.style.setProperty("--rx", `${y * -12}deg`);
+    });
+
+    card.addEventListener("mouseleave", () => {
+      card.style.setProperty("--ry", "0deg");
+      card.style.setProperty("--rx", "0deg");
+    });
+
+    const snow = document.getElementById("snow");
+    for (let i = 0; i < 55; i++) {
+      const flake = document.createElement("i");
+      flake.className = "flake";
+      flake.style.left = `${Math.random() * 100}%`;
+      flake.style.opacity = `${0.25 + Math.random() * 0.75}`;
+      flake.style.width = flake.style.height = `${2 + Math.random() * 5}px`;
+      flake.style.animationDuration = `${7 + Math.random() * 12}s`;
+      flake.style.animationDelay = `${-Math.random() * 15}s`;
+      flake.style.setProperty("--drift", `${-60 + Math.random() * 120}px`);
+      snow.appendChild(flake);
+    }
+  </script>
+</body>
+</html>
